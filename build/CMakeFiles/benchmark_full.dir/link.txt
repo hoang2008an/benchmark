@@ -1,0 +1,1 @@
+/usr/bin/c++  -fopenmp -mavx2 -mfma -Wall -O3 -march=native -Wl,--dependency-file=CMakeFiles/benchmark_full.dir/link.d CMakeFiles/benchmark_full.dir/benchmark_full.cpp.o -o benchmark_full  /home/hoangbv/Dev/Momo/intern/benchmark/third_party/benchmark/build/src/libbenchmark.a -lpthread /usr/lib/x86_64-linux-gnu/libpython3.14.so
