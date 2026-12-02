@@ -15,10 +15,10 @@
 ########################
 
 //Maximum matrix size for benchmarks
-BENCHMARK_MAX_SIZE:STRING=512
+BENCHMARK_MAX_SIZE:STRING=2048
 
 //Minimum matrix size for benchmarks
-BENCHMARK_MIN_SIZE:STRING=128
+BENCHMARK_MIN_SIZE:STRING=64
 
 //Range multiplier for benchmarks
 BENCHMARK_MULTIPLIER:STRING=2

@@ -27,7 +27,6 @@ void init_const(float* mat, const float value, const int M, const int N) {
 void matmul(const float *A, const float *B, float *C, int N)
 {
     std::memset(C, 0, sizeof(float) * N * N);
-
     for (int i = 0; i < N; ++i)
     {
         for (int j = 0; j < N; ++j)
