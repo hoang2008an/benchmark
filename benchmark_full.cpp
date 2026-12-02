@@ -24,16 +24,21 @@ void init_const(float* mat, const float value, const int M, const int N) {
     }
 }
 
-void matmul(const float *A, const float *B, float *C, int N)
+void matmul(const float *A, float *B, float *C, int N)
 {
     std::memset(C, 0, sizeof(float) * N * N);
+    for(int i=0;i<N;++i)for(int j=0;j<i;++j){
+        float t=B[j*N+i];
+        B[j*N+i]=B[i*N+j];
+        B[i*N+j]=t;
+    }
     for (int i = 0; i < N; ++i)
     {
         for (int j = 0; j < N; ++j)
         {
             for (int k = 0; k < N; ++k)
             {
-                C[i * N + j] += A[i * N + k] * B[k * N + j];
+                C[i * N + j] += A[i * N + k] * B[j * N + k];
             }
         }
     }

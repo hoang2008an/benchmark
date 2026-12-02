@@ -3798,3 +3798,741 @@ events:
       CMAKE_SYSTEM_INCLUDE_PATH:
         - "/usr/include/X11"
 ...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindPython/Support.cmake:4093 (find_path)"
+      - "/usr/share/cmake-4.2/Modules/FindPython3.cmake:671 (include)"
+      - "CMakeLists.txt:25 (find_package)"
+    mode: "path"
+    variable: "_Python3_NumPy_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "numpy/arrayobject.h"
+      - "numpy/numpyconfig.h"
+    candidate_directories:
+      - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    found: "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    search_context:
+      ENV{PATH}:
+        - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/bin"
+        - "/home/hoangbv/.vscode-server/bin/661626d0e72f97806550790a98fb87116c9db825/bin/remote-cli"
+        - "/home/hoangbv/.local/bin"
+        - "/home/hoangbv/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/usr/lib/wsl/lib"
+        - "/mnt/c/Program Files/Common Files/Oracle/Java/javapath"
+        - "/mnt/c/WINDOWS/system32"
+        - "/mnt/c/WINDOWS"
+        - "/mnt/c/WINDOWS/System32/Wbem"
+        - "/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/"
+        - "/mnt/c/WINDOWS/System32/OpenSSH/"
+        - "/mnt/e/APPS/Git/cmd"
+        - "/mnt/c/ProgramData/chocolatey/bin"
+        - "/mnt/e/APPS/nodejs/"
+        - "/mnt/c/tools/TinyTeX/bin/windows"
+        - "/mnt/c/Program Files/Cloudflare/Cloudflare WARP/"
+        - "/mnt/e/APPS/CMake/bin"
+        - "/mnt/c/Program Files/WSL/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Programs/OpenAI/Codex/bin"
+        - "/mnt/c/Users/Thaibh/.cargo/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/c/Users/Thaibh/.local/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Microsoft/WindowsApps"
+        - "/mnt/e/APPS/Microsoft VS Code/bin"
+        - "/mnt/e/APPS/msys64/ucrt64/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Roaming/npm"
+        - "/mnt/e/APPS/Obsidian"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/e/APPS/Microsoft VS Code/bin/copilot-shim"
+        - "/mnt/e/APPS/Java/jdk-17/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/DSCModules/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/bin/"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindPython/Support.cmake:4093 (find_path)"
+      - "/usr/share/cmake-4.2/Modules/FindPython3.cmake:671 (include)"
+      - "CMakeLists.txt:25 (find_package)"
+    mode: "path"
+    variable: "_Python3_NumPy_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "numpy/arrayobject.h"
+      - "numpy/numpyconfig.h"
+    candidate_directories:
+      - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    found: "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    search_context:
+      ENV{PATH}:
+        - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/bin"
+        - "/home/hoangbv/.vscode-server/bin/661626d0e72f97806550790a98fb87116c9db825/bin/remote-cli"
+        - "/home/hoangbv/.local/bin"
+        - "/home/hoangbv/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/usr/lib/wsl/lib"
+        - "/mnt/c/Program Files/Common Files/Oracle/Java/javapath"
+        - "/mnt/c/WINDOWS/system32"
+        - "/mnt/c/WINDOWS"
+        - "/mnt/c/WINDOWS/System32/Wbem"
+        - "/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/"
+        - "/mnt/c/WINDOWS/System32/OpenSSH/"
+        - "/mnt/e/APPS/Git/cmd"
+        - "/mnt/c/ProgramData/chocolatey/bin"
+        - "/mnt/e/APPS/nodejs/"
+        - "/mnt/c/tools/TinyTeX/bin/windows"
+        - "/mnt/c/Program Files/Cloudflare/Cloudflare WARP/"
+        - "/mnt/e/APPS/CMake/bin"
+        - "/mnt/c/Program Files/WSL/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Programs/OpenAI/Codex/bin"
+        - "/mnt/c/Users/Thaibh/.cargo/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/c/Users/Thaibh/.local/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Microsoft/WindowsApps"
+        - "/mnt/e/APPS/Microsoft VS Code/bin"
+        - "/mnt/e/APPS/msys64/ucrt64/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Roaming/npm"
+        - "/mnt/e/APPS/Obsidian"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/e/APPS/Microsoft VS Code/bin/copilot-shim"
+        - "/mnt/e/APPS/Java/jdk-17/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/DSCModules/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/bin/"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindPython/Support.cmake:4093 (find_path)"
+      - "/usr/share/cmake-4.2/Modules/FindPython3.cmake:671 (include)"
+      - "CMakeLists.txt:25 (find_package)"
+    mode: "path"
+    variable: "_Python3_NumPy_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "numpy/arrayobject.h"
+      - "numpy/numpyconfig.h"
+    candidate_directories:
+      - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    found: "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    search_context:
+      ENV{PATH}:
+        - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/bin"
+        - "/home/hoangbv/.vscode-server/bin/661626d0e72f97806550790a98fb87116c9db825/bin/remote-cli"
+        - "/home/hoangbv/.local/bin"
+        - "/home/hoangbv/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/usr/lib/wsl/lib"
+        - "/mnt/c/Program Files/Common Files/Oracle/Java/javapath"
+        - "/mnt/c/WINDOWS/system32"
+        - "/mnt/c/WINDOWS"
+        - "/mnt/c/WINDOWS/System32/Wbem"
+        - "/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/"
+        - "/mnt/c/WINDOWS/System32/OpenSSH/"
+        - "/mnt/e/APPS/Git/cmd"
+        - "/mnt/c/ProgramData/chocolatey/bin"
+        - "/mnt/e/APPS/nodejs/"
+        - "/mnt/c/tools/TinyTeX/bin/windows"
+        - "/mnt/c/Program Files/Cloudflare/Cloudflare WARP/"
+        - "/mnt/e/APPS/CMake/bin"
+        - "/mnt/c/Program Files/WSL/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Programs/OpenAI/Codex/bin"
+        - "/mnt/c/Users/Thaibh/.cargo/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/c/Users/Thaibh/.local/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Microsoft/WindowsApps"
+        - "/mnt/e/APPS/Microsoft VS Code/bin"
+        - "/mnt/e/APPS/msys64/ucrt64/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Roaming/npm"
+        - "/mnt/e/APPS/Obsidian"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/e/APPS/Microsoft VS Code/bin/copilot-shim"
+        - "/mnt/e/APPS/Java/jdk-17/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/DSCModules/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/bin/"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindPython/Support.cmake:4093 (find_path)"
+      - "/usr/share/cmake-4.2/Modules/FindPython3.cmake:671 (include)"
+      - "CMakeLists.txt:25 (find_package)"
+    mode: "path"
+    variable: "_Python3_NumPy_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "numpy/arrayobject.h"
+      - "numpy/numpyconfig.h"
+    candidate_directories:
+      - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    found: "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    search_context:
+      ENV{PATH}:
+        - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/bin"
+        - "/home/hoangbv/.vscode-server/bin/661626d0e72f97806550790a98fb87116c9db825/bin/remote-cli"
+        - "/home/hoangbv/.local/bin"
+        - "/home/hoangbv/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/usr/lib/wsl/lib"
+        - "/mnt/c/Program Files/Common Files/Oracle/Java/javapath"
+        - "/mnt/c/WINDOWS/system32"
+        - "/mnt/c/WINDOWS"
+        - "/mnt/c/WINDOWS/System32/Wbem"
+        - "/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/"
+        - "/mnt/c/WINDOWS/System32/OpenSSH/"
+        - "/mnt/e/APPS/Git/cmd"
+        - "/mnt/c/ProgramData/chocolatey/bin"
+        - "/mnt/e/APPS/nodejs/"
+        - "/mnt/c/tools/TinyTeX/bin/windows"
+        - "/mnt/c/Program Files/Cloudflare/Cloudflare WARP/"
+        - "/mnt/e/APPS/CMake/bin"
+        - "/mnt/c/Program Files/WSL/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Programs/OpenAI/Codex/bin"
+        - "/mnt/c/Users/Thaibh/.cargo/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/c/Users/Thaibh/.local/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Microsoft/WindowsApps"
+        - "/mnt/e/APPS/Microsoft VS Code/bin"
+        - "/mnt/e/APPS/msys64/ucrt64/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Roaming/npm"
+        - "/mnt/e/APPS/Obsidian"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/e/APPS/Microsoft VS Code/bin/copilot-shim"
+        - "/mnt/e/APPS/Java/jdk-17/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/DSCModules/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/bin/"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindPython/Support.cmake:4093 (find_path)"
+      - "/usr/share/cmake-4.2/Modules/FindPython3.cmake:671 (include)"
+      - "CMakeLists.txt:25 (find_package)"
+    mode: "path"
+    variable: "_Python3_NumPy_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "numpy/arrayobject.h"
+      - "numpy/numpyconfig.h"
+    candidate_directories:
+      - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    found: "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    search_context:
+      ENV{PATH}:
+        - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/bin"
+        - "/home/hoangbv/.vscode-server/bin/661626d0e72f97806550790a98fb87116c9db825/bin/remote-cli"
+        - "/home/hoangbv/.local/bin"
+        - "/home/hoangbv/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/usr/lib/wsl/lib"
+        - "/mnt/c/Program Files/Common Files/Oracle/Java/javapath"
+        - "/mnt/c/WINDOWS/system32"
+        - "/mnt/c/WINDOWS"
+        - "/mnt/c/WINDOWS/System32/Wbem"
+        - "/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/"
+        - "/mnt/c/WINDOWS/System32/OpenSSH/"
+        - "/mnt/e/APPS/Git/cmd"
+        - "/mnt/c/ProgramData/chocolatey/bin"
+        - "/mnt/e/APPS/nodejs/"
+        - "/mnt/c/tools/TinyTeX/bin/windows"
+        - "/mnt/c/Program Files/Cloudflare/Cloudflare WARP/"
+        - "/mnt/e/APPS/CMake/bin"
+        - "/mnt/c/Program Files/WSL/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Programs/OpenAI/Codex/bin"
+        - "/mnt/c/Users/Thaibh/.cargo/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/c/Users/Thaibh/.local/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Microsoft/WindowsApps"
+        - "/mnt/e/APPS/Microsoft VS Code/bin"
+        - "/mnt/e/APPS/msys64/ucrt64/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Roaming/npm"
+        - "/mnt/e/APPS/Obsidian"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/e/APPS/Microsoft VS Code/bin/copilot-shim"
+        - "/mnt/e/APPS/Java/jdk-17/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/DSCModules/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/bin/"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindPython/Support.cmake:4093 (find_path)"
+      - "/usr/share/cmake-4.2/Modules/FindPython3.cmake:671 (include)"
+      - "CMakeLists.txt:25 (find_package)"
+    mode: "path"
+    variable: "_Python3_NumPy_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "numpy/arrayobject.h"
+      - "numpy/numpyconfig.h"
+    candidate_directories:
+      - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    found: "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    search_context:
+      ENV{PATH}:
+        - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/bin"
+        - "/home/hoangbv/.vscode-server/bin/661626d0e72f97806550790a98fb87116c9db825/bin/remote-cli"
+        - "/home/hoangbv/.local/bin"
+        - "/home/hoangbv/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/usr/lib/wsl/lib"
+        - "/mnt/c/Program Files/Common Files/Oracle/Java/javapath"
+        - "/mnt/c/WINDOWS/system32"
+        - "/mnt/c/WINDOWS"
+        - "/mnt/c/WINDOWS/System32/Wbem"
+        - "/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/"
+        - "/mnt/c/WINDOWS/System32/OpenSSH/"
+        - "/mnt/e/APPS/Git/cmd"
+        - "/mnt/c/ProgramData/chocolatey/bin"
+        - "/mnt/e/APPS/nodejs/"
+        - "/mnt/c/tools/TinyTeX/bin/windows"
+        - "/mnt/c/Program Files/Cloudflare/Cloudflare WARP/"
+        - "/mnt/e/APPS/CMake/bin"
+        - "/mnt/c/Program Files/WSL/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Programs/OpenAI/Codex/bin"
+        - "/mnt/c/Users/Thaibh/.cargo/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/c/Users/Thaibh/.local/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Microsoft/WindowsApps"
+        - "/mnt/e/APPS/Microsoft VS Code/bin"
+        - "/mnt/e/APPS/msys64/ucrt64/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Roaming/npm"
+        - "/mnt/e/APPS/Obsidian"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/e/APPS/Microsoft VS Code/bin/copilot-shim"
+        - "/mnt/e/APPS/Java/jdk-17/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/DSCModules/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/bin/"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindPython/Support.cmake:4093 (find_path)"
+      - "/usr/share/cmake-4.2/Modules/FindPython3.cmake:671 (include)"
+      - "CMakeLists.txt:25 (find_package)"
+    mode: "path"
+    variable: "_Python3_NumPy_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "numpy/arrayobject.h"
+      - "numpy/numpyconfig.h"
+    candidate_directories:
+      - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    found: "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    search_context:
+      ENV{PATH}:
+        - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/bin"
+        - "/home/hoangbv/.vscode-server/bin/661626d0e72f97806550790a98fb87116c9db825/bin/remote-cli"
+        - "/home/hoangbv/.local/bin"
+        - "/home/hoangbv/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/usr/lib/wsl/lib"
+        - "/mnt/c/Program Files/Common Files/Oracle/Java/javapath"
+        - "/mnt/c/WINDOWS/system32"
+        - "/mnt/c/WINDOWS"
+        - "/mnt/c/WINDOWS/System32/Wbem"
+        - "/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/"
+        - "/mnt/c/WINDOWS/System32/OpenSSH/"
+        - "/mnt/e/APPS/Git/cmd"
+        - "/mnt/c/ProgramData/chocolatey/bin"
+        - "/mnt/e/APPS/nodejs/"
+        - "/mnt/c/tools/TinyTeX/bin/windows"
+        - "/mnt/c/Program Files/Cloudflare/Cloudflare WARP/"
+        - "/mnt/e/APPS/CMake/bin"
+        - "/mnt/c/Program Files/WSL/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Programs/OpenAI/Codex/bin"
+        - "/mnt/c/Users/Thaibh/.cargo/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/c/Users/Thaibh/.local/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Microsoft/WindowsApps"
+        - "/mnt/e/APPS/Microsoft VS Code/bin"
+        - "/mnt/e/APPS/msys64/ucrt64/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Roaming/npm"
+        - "/mnt/e/APPS/Obsidian"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/e/APPS/Microsoft VS Code/bin/copilot-shim"
+        - "/mnt/e/APPS/Java/jdk-17/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/DSCModules/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/bin/"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindPython/Support.cmake:4093 (find_path)"
+      - "/usr/share/cmake-4.2/Modules/FindPython3.cmake:671 (include)"
+      - "CMakeLists.txt:25 (find_package)"
+    mode: "path"
+    variable: "_Python3_NumPy_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "numpy/arrayobject.h"
+      - "numpy/numpyconfig.h"
+    candidate_directories:
+      - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    found: "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    search_context:
+      ENV{PATH}:
+        - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/bin"
+        - "/home/hoangbv/.vscode-server/bin/661626d0e72f97806550790a98fb87116c9db825/bin/remote-cli"
+        - "/home/hoangbv/.local/bin"
+        - "/home/hoangbv/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/usr/lib/wsl/lib"
+        - "/mnt/c/Program Files/Common Files/Oracle/Java/javapath"
+        - "/mnt/c/WINDOWS/system32"
+        - "/mnt/c/WINDOWS"
+        - "/mnt/c/WINDOWS/System32/Wbem"
+        - "/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/"
+        - "/mnt/c/WINDOWS/System32/OpenSSH/"
+        - "/mnt/e/APPS/Git/cmd"
+        - "/mnt/c/ProgramData/chocolatey/bin"
+        - "/mnt/e/APPS/nodejs/"
+        - "/mnt/c/tools/TinyTeX/bin/windows"
+        - "/mnt/c/Program Files/Cloudflare/Cloudflare WARP/"
+        - "/mnt/e/APPS/CMake/bin"
+        - "/mnt/c/Program Files/WSL/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Programs/OpenAI/Codex/bin"
+        - "/mnt/c/Users/Thaibh/.cargo/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/c/Users/Thaibh/.local/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Microsoft/WindowsApps"
+        - "/mnt/e/APPS/Microsoft VS Code/bin"
+        - "/mnt/e/APPS/msys64/ucrt64/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Roaming/npm"
+        - "/mnt/e/APPS/Obsidian"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/e/APPS/Microsoft VS Code/bin/copilot-shim"
+        - "/mnt/e/APPS/Java/jdk-17/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/DSCModules/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/bin/"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake-4.2/Modules/FindPython/Support.cmake:4093 (find_path)"
+      - "/usr/share/cmake-4.2/Modules/FindPython3.cmake:671 (include)"
+      - "CMakeLists.txt:25 (find_package)"
+    mode: "path"
+    variable: "_Python3_NumPy_INCLUDE_DIR"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "numpy/arrayobject.h"
+      - "numpy/numpyconfig.h"
+    candidate_directories:
+      - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    found: "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/lib/python3.14/site-packages/numpy/_core/include/"
+    search_context:
+      ENV{PATH}:
+        - "/home/hoangbv/Dev/Momo/intern/benchmark/.venv/bin"
+        - "/home/hoangbv/.vscode-server/bin/661626d0e72f97806550790a98fb87116c9db825/bin/remote-cli"
+        - "/home/hoangbv/.local/bin"
+        - "/home/hoangbv/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/usr/lib/wsl/lib"
+        - "/mnt/c/Program Files/Common Files/Oracle/Java/javapath"
+        - "/mnt/c/WINDOWS/system32"
+        - "/mnt/c/WINDOWS"
+        - "/mnt/c/WINDOWS/System32/Wbem"
+        - "/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/"
+        - "/mnt/c/WINDOWS/System32/OpenSSH/"
+        - "/mnt/e/APPS/Git/cmd"
+        - "/mnt/c/ProgramData/chocolatey/bin"
+        - "/mnt/e/APPS/nodejs/"
+        - "/mnt/c/tools/TinyTeX/bin/windows"
+        - "/mnt/c/Program Files/Cloudflare/Cloudflare WARP/"
+        - "/mnt/e/APPS/CMake/bin"
+        - "/mnt/c/Program Files/WSL/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Programs/OpenAI/Codex/bin"
+        - "/mnt/c/Users/Thaibh/.cargo/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/c/Users/Thaibh/.local/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/Microsoft/WindowsApps"
+        - "/mnt/e/APPS/Microsoft VS Code/bin"
+        - "/mnt/e/APPS/msys64/ucrt64/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Roaming/npm"
+        - "/mnt/e/APPS/Obsidian"
+        - "/mnt/c/Users/Thaibh/AppData/Local/agy/bin"
+        - "/mnt/e/APPS/Microsoft VS Code/bin/copilot-shim"
+        - "/mnt/e/APPS/Java/jdk-17/bin"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/DSCModules/"
+        - "/mnt/c/Users/Thaibh/AppData/Local/PowerToys/bin/"
+        - "/snap/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+      CMAKE_SYSTEM_INCLUDE_PATH:
+        - "/usr/include/X11"
+...
