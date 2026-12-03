@@ -1,130 +1,137 @@
-#include <benchmark/benchmark.h>
 #include <assert.h>
-#include <math.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <immintrin.h>
-#include <omp.h>
+#include <benchmark/benchmark.h>
 #include <cstring>
+#include <immintrin.h>
+#include <math.h>
+#include <omp.h>
 #include <pybind11/embed.h>
 #include <pybind11/numpy.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 namespace py = pybind11;
 
 // Utility functions
-void init_rand(float* mat, const int M, const int N) {
-    for (int i = 0; i < M * N; i++) {
-        mat[i] = rand() / (float)RAND_MAX;
-    }
+void init_rand(float *mat, const int M, const int N) {
+  for (int i = 0; i < M * N; i++) {
+    mat[i] = rand() / (float)RAND_MAX;
+  }
 }
 
-void init_const(float* mat, const float value, const int M, const int N) {
-    for (int i = 0; i < M * N; i++) {
-        mat[i] = value;
-    }
+void init_const(float *mat, const float value, const int M, const int N) {
+  for (int i = 0; i < M * N; i++) {
+    mat[i] = value;
+  }
 }
 
-void matmul(const float *A, float *B, float *C, int N)
-{
-    std::memset(C, 0, sizeof(float) * N * N);
-    for(int i=0;i<N;++i)for(int j=0;j<i;++j){
-        float t=B[j*N+i];
-        B[j*N+i]=B[i*N+j];
-        B[i*N+j]=t;
+void matmul(const float *A, float *B, float *C, int N) {
+  std::memset(C, 0, sizeof(float) * N * N);
+  // float* D=new float[N*N];
+  // for(int i=0;i<N;i++){
+  //     for(int j=0;j<N;j++){
+  //         D[j*N+i]=B[i*N+j];
+  //     }
+  // }
+  for (int i = 0; i < N; ++i) {
+    for (int j = 0; j < i; ++j) {
+      std::swap(B[i * N + j], B[j * N + i]);
     }
-    for (int i = 0; i < N; ++i)
-    {
-        for (int j = 0; j < N; ++j)
-        {
-            for (int k = 0; k < N; ++k)
-            {
-                C[i * N + j] += A[i * N + k] * B[j * N + k];
-            }
+  }
+  int L_i = 8;
+  int L_j = 16;
+  for (int il = 0; il < N; il += L_i) {
+    for (int jl = 0; jl < N; jl += L_j) {
+      for (int i = il; i < il + L_i; ++i) {
+        for (int j = jl; j < jl + L_j; ++j) {
+          for (int k = 0; k < N; ++k) {
+            C[i * N + j] += A[i * N + k] * B[j * N + k];
+          }
         }
+      }
     }
+  }
+
+  // delete[] D;
 }
 
-static void BM_MatrixMultiplication(benchmark::State& state) {
-    const int SIZE = state.range(0);
+static void BM_MatrixMultiplication(benchmark::State &state) {
+  const int SIZE = state.range(0);
 
-    // Allocate matrices
-    float* A = new float[SIZE * SIZE];
-    float* B = new float[SIZE * SIZE];
-    float* C = new float[SIZE * SIZE];
+  // Allocate matrices
+  float *A = new float[SIZE * SIZE];
+  float *B = new float[SIZE * SIZE];
+  float *C = new float[SIZE * SIZE];
 
-    // Initialize matrices
-    init_rand(A, SIZE, SIZE);
-    init_rand(B, SIZE, SIZE);
-    init_const(C, 0.0f, SIZE, SIZE);
+  // Initialize matrices
+  init_rand(A, SIZE, SIZE);
+  init_rand(B, SIZE, SIZE);
+  init_const(C, 0.0f, SIZE, SIZE);
 
-    // Benchmark loop
-    for (auto _ : state) {
-        matmul(A, B, C, SIZE);
-    }
+  // Benchmark loop
+  for (auto _ : state) {
+    matmul(A, B, C, SIZE);
+  }
 
-    // 2 * N^3 FLOPs per multiply; report in GFLOPS (Giga-FLOPS/sec)
-    double flops_per_iter = 2.0 * SIZE * SIZE * SIZE;
-    state.counters["GFLOPS"] = benchmark::Counter(
-        flops_per_iter / 1e9,
-        benchmark::Counter::kIsIterationInvariant | benchmark::Counter::kIsRate
-    );
+  // 2 * N^3 FLOPs per multiply; report in GFLOPS (Giga-FLOPS/sec)
+  double flops_per_iter = 2.0 * SIZE * SIZE * SIZE;
+  state.counters["GFLOPS"] = benchmark::Counter(
+      flops_per_iter / 1e9,
+      benchmark::Counter::kIsIterationInvariant | benchmark::Counter::kIsRate);
 
-    state.SetComplexityN(SIZE);
+  state.SetComplexityN(SIZE);
 
-    // Cleanup
-    delete[] A;
-    delete[] B;
-    delete[] C;
+  // Cleanup
+  delete[] A;
+  delete[] B;
+  delete[] C;
 }
 
-static void BM_NumpyMatMul(benchmark::State &state)
-{
-    int SIZE = state.range(0);
+static void BM_NumpyMatMul(benchmark::State &state) {
+  int SIZE = state.range(0);
 
-    static py::scoped_interpreter guard{};
-    static py::module np = py::module::import("numpy");
-    static py::object matmul = np.attr("matmul");
-    
-    float* A = new float[SIZE * SIZE];
-    float* B = new float[SIZE * SIZE];
+  static py::scoped_interpreter guard{};
+  static py::module np = py::module::import("numpy");
+  static py::object matmul = np.attr("matmul");
 
-    init_rand(A, SIZE, SIZE);
-    init_rand(B, SIZE, SIZE);
+  float *A = new float[SIZE * SIZE];
+  float *B = new float[SIZE * SIZE];
 
-    py::array_t<float> A_np({SIZE, SIZE}, A);
-    py::array_t<float> B_np({SIZE, SIZE}, B);
+  init_rand(A, SIZE, SIZE);
+  init_rand(B, SIZE, SIZE);
 
-    for (auto _ : state)
-    {
-        py::object C_np = matmul(A_np, B_np);
-        benchmark::ClobberMemory();
-    }
+  py::array_t<float> A_np({SIZE, SIZE}, A);
+  py::array_t<float> B_np({SIZE, SIZE}, B);
 
-    double flops = 2.0 * SIZE * SIZE * SIZE;
-    state.counters["GFLOPS"] = benchmark::Counter(
-        flops / 1e9,
-        benchmark::Counter::kIsIterationInvariant | benchmark::Counter::kIsRate
-    );
+  for (auto _ : state) {
+    py::object C_np = matmul(A_np, B_np);
+    benchmark::ClobberMemory();
+  }
 
-    state.SetComplexityN(SIZE);
+  double flops = 2.0 * SIZE * SIZE * SIZE;
+  state.counters["GFLOPS"] = benchmark::Counter(
+      flops / 1e9,
+      benchmark::Counter::kIsIterationInvariant | benchmark::Counter::kIsRate);
 
-    delete[] A;
-    delete[] B;
+  state.SetComplexityN(SIZE);
+
+  delete[] A;
+  delete[] B;
 }
 
 BENCHMARK(BM_MatrixMultiplication)
-    ->RangeMultiplier(BENCHMARK_MULTIPLIER)->Range(BENCHMARK_MIN_SIZE, BENCHMARK_MAX_SIZE)
+    ->RangeMultiplier(BENCHMARK_MULTIPLIER)
+    ->Range(BENCHMARK_MIN_SIZE, BENCHMARK_MAX_SIZE)
     ->Unit(benchmark::kMillisecond)
     ->Complexity();
 
 BENCHMARK(BM_NumpyMatMul)
-    ->RangeMultiplier(BENCHMARK_MULTIPLIER)->Range(BENCHMARK_MIN_SIZE, BENCHMARK_MAX_SIZE)
+    ->RangeMultiplier(BENCHMARK_MULTIPLIER)
+    ->Range(BENCHMARK_MIN_SIZE, BENCHMARK_MAX_SIZE)
     ->Unit(benchmark::kMillisecond)
     ->Complexity();
 
-int main(int argc, char** argv) {
-    benchmark::Initialize(&argc, argv);
-    benchmark::RunSpecifiedBenchmarks();
-    return 0;
+int main(int argc, char **argv) {
+  benchmark::Initialize(&argc, argv);
+  benchmark::RunSpecifiedBenchmarks();
+  return 0;
 }
-    
