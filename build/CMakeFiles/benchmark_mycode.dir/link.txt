@@ -1,1 +1,0 @@
-/usr/bin/c++  -fopenmp -mavx2 -mfma -Wall -O3 -march=native -Wl,--dependency-file=CMakeFiles/benchmark_mycode.dir/link.d CMakeFiles/benchmark_mycode.dir/benchmark.cpp.o -o benchmark_mycode  /home/hoangbv/Dev/Momo/intern/benchmark/third_party/benchmark/build/src/libbenchmark.a -lpthread

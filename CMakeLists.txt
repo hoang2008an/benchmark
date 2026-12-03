@@ -23,7 +23,6 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fopenmp -mavx2 -mfma -Wall -O3 -march=n
 
 # Find Python
 find_package(Python3 COMPONENTS Interpreter Development NumPy REQUIRED)
-
 # Add pybind11 from local installation
 set(PYBIND11_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/third_party/pybind11)
 add_subdirectory(${PYBIND11_ROOT})

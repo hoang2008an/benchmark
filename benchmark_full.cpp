@@ -8,7 +8,6 @@
 #include <pybind11/numpy.h>
 #include <stdio.h>
 #include <stdlib.h>
-
 namespace py = pybind11;
 
 // Utility functions
@@ -37,8 +36,9 @@ void matmul(const float *A, float *B, float *C, int N) {
       std::swap(B[i * N + j], B[j * N + i]);
     }
   }
-  int L_i = 8;
+  int L_i = 4;
   int L_j = 16;
+#pragma omp parallel for
   for (int il = 0; il < N; il += L_i) {
     for (int jl = 0; jl < N; jl += L_j) {
       for (int i = il; i < il + L_i; ++i) {
