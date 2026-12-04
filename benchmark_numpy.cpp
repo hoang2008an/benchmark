@@ -53,17 +53,7 @@ BENCHMARK(BM_NumpyMatMul)
     ->Complexity();
 
 int main(int argc, char **argv) {
-#ifdef _WIN32
-  _putenv_s("OPENBLAS_NUM_THREADS", "1");
-  _putenv_s("OMP_NUM_THREADS", "1");
-  _putenv_s("MKL_NUM_THREADS", "1");
-  _putenv_s("NUMEXPR_NUM_THREADS", "1");
-#else
-  setenv("OPENBLAS_NUM_THREADS", "1", 1);
-  setenv("OMP_NUM_THREADS", "1", 1);
-  setenv("MKL_NUM_THREADS", "1", 1);
-  setenv("NUMEXPR_NUM_THREADS", "1", 1);
-#endif
+
 
   benchmark::Initialize(&argc, argv);
   benchmark::RunSpecifiedBenchmarks();
