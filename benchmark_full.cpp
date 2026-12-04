@@ -31,25 +31,36 @@ void matmul(const float *A, float *B, float *C, int N) {
   //         D[j*N+i]=B[i*N+j];
   //     }
   // }
-  for (int i = 0; i < N; ++i) {
-    for (int j = 0; j < i; ++j) {
-      std::swap(B[i * N + j], B[j * N + i]);
-    }
-  }
-  int L_i = 4;
-  int L_j = 16;
-#pragma omp parallel for
-  for (int il = 0; il < N; il += L_i) {
-    for (int jl = 0; jl < N; jl += L_j) {
-      for (int i = il; i < il + L_i; ++i) {
-        for (int j = jl; j < jl + L_j; ++j) {
-          for (int k = 0; k < N; ++k) {
-            C[i * N + j] += A[i * N + k] * B[j * N + k];
-          }
-        }
-      }
-    }
-  }
+  // for (int i = 0; i < N; ++i) {
+  //   for (int j = 0; j < i; ++j) {
+  //     std::swap(B[i * N + j], B[j * N + i]);
+  //   }
+  // }
+  // int L_i = 4;
+  // int L_j = 16;
+  // #pragma omp parallel for
+  //   for (int il = 0; il < N; il += L_i) {
+  //     for (int jl = 0; jl < N; jl += L_j) {
+  //       for (int i = il; i < il + L_i; ++i) {
+  //         for (int j = jl; j < jl + L_j; ++j) {
+  //           for (int k = 0; k < N; ++k) {
+  //             C[i * N + j] += A[i * N + k] * B[j * N + k];
+  //           }
+  //         }
+  //       }
+  //     }
+  //   }
+  int s = std::min(128, N);
+  int l1 = s, l2 = s, l3 = N;
+
+  // #pragma omp parallel for
+  for (int il = 0; il < N; il += l1)
+    for (int kl = 0; kl < N; kl += l2)
+      for (int jl = 0; jl < N; jl += l3)
+        for (int i = il; i < il + l1; i++)
+          for (int k = kl; k < kl + l2; k++)
+            for (int j = jl; j < jl + l3; j++)
+              C[i * N + j] += A[i * N + k] * B[k * N + j];
 
   // delete[] D;
 }

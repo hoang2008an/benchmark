@@ -36,7 +36,7 @@ cd build
 
 # Configure with CMake
 echo -e "${BLUE}Configuring with CMake...${NC}"
-cmake .. \
+cmake ..  \
   -DBENCHMARK_MIN_SIZE=${MIN_SIZE} \
   -DBENCHMARK_MAX_SIZE=${MAX_SIZE} \
   -DBENCHMARK_MULTIPLIER=${MULTIPLIER}

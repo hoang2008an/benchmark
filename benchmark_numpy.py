@@ -1,5 +1,6 @@
 import os
-# os.environ['OMP_NUM_THREADS'] = '1'  # Set number of threads to 1 for fair comparison
+
+os.environ["OMP_NUM_THREADS"] = "1"  # Set number of threads to 1 for fair comparison
 
 import numpy as np
 import google_benchmark as benchmark

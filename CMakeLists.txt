@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.10)
 project(matrix_benchmark)
 
+set(-DCMAKE_EXPORT_COMPILE_COMMANDS 1)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -17,8 +19,8 @@ add_compile_definitions(
 )
 
 # Enable AVX2
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fopenmp -mavx2 -mfma -Wall -O3 -march=native")    # For AVX2 + FMA
-# set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fopenmp -mno-avx512f -mavx2 -mfma")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}  -mavx2 -mfma -Wall -O3 -march=native")    # For AVX2 + FMA
+# set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fopenmp -mno-avx512f -mavx2 -mfma -O3")
 # set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -march=native     -mavx2 -mfma -mtune=native -flto -ffast-math -funroll-loops     -ftree-vectorize -finline-functions")
 
 # Find Python
