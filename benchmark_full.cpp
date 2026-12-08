@@ -8,6 +8,7 @@
 #include <pybind11/numpy.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "include/matmul1.h"
 namespace py = pybind11;
 
 // Utility functions
@@ -52,8 +53,6 @@ void matmul(const float *A, float *B, float *C, int N) {
   //   }
   // int s = std::min(128, N);
   // int l1 = s, l2 = s, l3 = N;
-
-  // #pragma omp parallel for
   // for (int il = 0; il < N; il += l1)
   //   for (int kl = 0; kl < N; kl += l2)
   //     for (int jl = 0; jl < N; jl += l3)
@@ -61,22 +60,23 @@ void matmul(const float *A, float *B, float *C, int N) {
   //         for (int k = kl; k < kl + l2; k++)
   //           for (int j = jl; j < jl + l3; j++)
   //             C[i * N + j] += A[i * N + k] * B[k * N + j];
-  int s1 = 0, s2 = 0, s3 = 0;
-  for (int i = 0; i < N; i++) {
-    for (int k = 0; k < N; k++) {
-      for (int j = 0; j < N; j++) {
-        // C[i * N + j] += A[i * N + k] * B[k * N + j];
-        C[s1] += A[s2] * B[s3];
-        s1 += 1;
-        s3 += 1;
-      }
-      s1 -= N;
-      s2 += 1;
-    }
-    s1 += N;
-    s3 -= (N * N);
-  }
+  // int s1 = 0, s2 = 0, s3 = 0;
+  // for (int i = 0; i < N; i++) {
+  //   for (int k = 0; k < N; k++) {
+  //     for (int j = 0; j < N; j++) {
+  //       // C[i * N + j] += A[i * N + k] * B[k * N + j];
+  //       C[s1] += A[s2] * B[s3];
+  //       s1 += 1;
+  //       s3 += 1;
+  //     }
+  //     s1 -= N;
+  //     s2 += 1;
+  //   }
+  //   s1 += N;
+  //   s3 -= (N * N);
+  // }
   // delete[] D;
+  matmul12(A,B,C,N);
 }
 
 static void BM_MatrixMultiplication(benchmark::State &state) {
@@ -115,15 +115,6 @@ static void BM_NumpyMatMul(benchmark::State &state) {
   int SIZE = state.range(0);
 
   static py::scoped_interpreter guard{};
-  static bool once = [] {
-    py::exec(R"(
-import os
-for k in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS",
-          "VECLIB_MAXIMUM_THREADS","NUMEXPR_NUM_THREADS"):
-    os.environ[k] = "1"
-)");
-    return true;
-  }();
   static py::module np = py::module::import("numpy");
   static py::object matmul = np.attr("matmul");
 
@@ -165,6 +156,9 @@ BENCHMARK(BM_NumpyMatMul)
     ->Complexity();
 
 int main(int argc, char **argv) {
+  setenv("OPENBLAS_NUM_THREADS", "1", 1);
+  // setenv("OPENBLAS_CORETYPE", "Haswell", 1); 
+  setenv("OPENBLAS_VERBOSE", "1", 1);
   benchmark::Initialize(&argc, argv);
   benchmark::RunSpecifiedBenchmarks();
   return 0;

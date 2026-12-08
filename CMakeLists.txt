@@ -48,7 +48,8 @@ target_link_libraries(benchmark_numpy
     pthread
 )
 
-add_executable(benchmark_full benchmark_full.cpp)
+add_executable(benchmark_full matmul1.cpp benchmark_full.cpp
+    include/matmul1.h)
 target_link_libraries(benchmark_full
     ${BENCHMARK_LIBRARY}
     pybind11::embed
