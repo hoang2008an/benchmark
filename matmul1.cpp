@@ -1,5 +1,5 @@
-#include<bits/stdc++.h>
-void matmul11(const float *A, float *B, float *C, int N){
+#include <bits/stdc++.h>
+void matmul11(const float *A, float *B, float *C, int N) {
   int s = std::min(128, N);
   int l1 = s, l2 = s, l3 = N;
   for (int il = 0; il < N; il += l1)
@@ -10,7 +10,7 @@ void matmul11(const float *A, float *B, float *C, int N){
             for (int j = jl; j < jl + l3; j++)
               C[i * N + j] += A[i * N + k] * B[k * N + j];
 }
-void matmul12(const float *A, float *B, float *C, int N){
+void matmul12(const float *A, float *B, float *C, int N) {
   int s1 = 0, s2 = 0, s3 = 0;
   for (int i = 0; i < N; i++) {
     for (int k = 0; k < N; k++) {
@@ -27,8 +27,8 @@ void matmul12(const float *A, float *B, float *C, int N){
     s3 -= (N * N);
   }
 }
-void matmul13(const float *A, float *B, float *C, int N){
-    int s = std::min(128, N);
+void matmul13(const float *A, float *B, float *C, int N) {
+  int s = std::min(128, N);
   int l1 = s, l2 = s, l3 = N;
 
   int il_N = 0;
@@ -77,5 +77,16 @@ void matmul13(const float *A, float *B, float *C, int N){
       kl_N = next_kl_N;
     }
     il_N = next_il_N;
+  }
+}
+
+void matmul14(const float *A, float *B, float *C, int N) {
+
+  for (int i = 0; i < N; i++) {
+    for (int k = 0; k < N; k++) {
+      for (int j = 0; j < N; j++) {
+        C[i * N + j] += A[i * N + k] * B[k * N + j];
+      }
+    }
   }
 }

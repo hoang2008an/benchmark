@@ -1,3 +1,5 @@
+#include "include/matmul1.h"
+#include "include/matmul2.h"
 #include <assert.h>
 #include <benchmark/benchmark.h>
 #include <cstring>
@@ -8,7 +10,6 @@
 #include <pybind11/numpy.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "include/matmul1.h"
 namespace py = pybind11;
 
 // Utility functions
@@ -26,57 +27,7 @@ void init_const(float *mat, const float value, const int M, const int N) {
 
 void matmul(const float *A, float *B, float *C, int N) {
   std::memset(C, 0, sizeof(float) * N * N);
-  // float* D=new float[N*N];
-  // for(int i=0;i<N;i++){
-  //     for(int j=0;j<N;j++){
-  //         D[j*N+i]=B[i*N+j];
-  //     }
-  // }
-  // for (int i = 0; i < N; ++i) {
-  //   for (int j = 0; j < i; ++j) {
-  //     std::swap(B[i * N + j], B[j * N + i]);
-  //   }
-  // }
-  // int L_i = 4;
-  // int L_j = 16;
-  // #pragma omp parallel for
-  //   for (int il = 0; il < N; il += L_i) {
-  //     for (int jl = 0; jl < N; jl += L_j) {
-  //       for (int i = il; i < il + L_i; ++i) {
-  //         for (int j = jl; j < jl + L_j; ++j) {
-  //           for (int k = 0; k < N; ++k) {
-  //             C[i * N + j] += A[i * N + k] * B[j * N + k];
-  //           }
-  //         }
-  //       }
-  //     }
-  //   }
-  // int s = std::min(128, N);
-  // int l1 = s, l2 = s, l3 = N;
-  // for (int il = 0; il < N; il += l1)
-  //   for (int kl = 0; kl < N; kl += l2)
-  //     for (int jl = 0; jl < N; jl += l3)
-  //       for (int i = il; i < il + l1; i++)
-  //         for (int k = kl; k < kl + l2; k++)
-  //           for (int j = jl; j < jl + l3; j++)
-  //             C[i * N + j] += A[i * N + k] * B[k * N + j];
-  // int s1 = 0, s2 = 0, s3 = 0;
-  // for (int i = 0; i < N; i++) {
-  //   for (int k = 0; k < N; k++) {
-  //     for (int j = 0; j < N; j++) {
-  //       // C[i * N + j] += A[i * N + k] * B[k * N + j];
-  //       C[s1] += A[s2] * B[s3];
-  //       s1 += 1;
-  //       s3 += 1;
-  //     }
-  //     s1 -= N;
-  //     s2 += 1;
-  //   }
-  //   s1 += N;
-  //   s3 -= (N * N);
-  // }
-  // delete[] D;
-  matmul12(A,B,C,N);
+  matmul21(A, B, C, N, N, N);
 }
 
 static void BM_MatrixMultiplication(benchmark::State &state) {
@@ -157,7 +108,7 @@ BENCHMARK(BM_NumpyMatMul)
 
 int main(int argc, char **argv) {
   setenv("OPENBLAS_NUM_THREADS", "1", 1);
-  // setenv("OPENBLAS_CORETYPE", "Haswell", 1); 
+  // setenv("OPENBLAS_CORETYPE", "Haswell", 1);
   setenv("OPENBLAS_VERBOSE", "1", 1);
   benchmark::Initialize(&argc, argv);
   benchmark::RunSpecifiedBenchmarks();

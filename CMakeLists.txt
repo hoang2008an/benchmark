@@ -8,7 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Benchmark range configuration
 set(BENCHMARK_MIN_SIZE 64 CACHE STRING "Minimum matrix size for benchmarks")
-set(BENCHMARK_MAX_SIZE 1024 CACHE STRING "Maximum matrix size for benchmarks")
+set(BENCHMARK_MAX_SIZE 2048 CACHE STRING "Maximum matrix size for benchmarks")
 set(BENCHMARK_MULTIPLIER 2 CACHE STRING "Range multiplier for benchmarks")
 
 # Add compile definitions for benchmark ranges
@@ -48,10 +48,16 @@ target_link_libraries(benchmark_numpy
     pthread
 )
 
-add_executable(benchmark_full matmul1.cpp benchmark_full.cpp
-    include/matmul1.h)
+add_executable(benchmark_full matmul1.cpp include/matmul1.h benchmark_full.cpp
+    include/matmul2.h
+    matmul2.cpp
+    )
 target_link_libraries(benchmark_full
     ${BENCHMARK_LIBRARY}
     pybind11::embed
     pthread
 )
+
+
+add_executable(check_matmul matmul2.cpp include/matmul2.h matmul1.cpp include/matmul1.h check_matmul.cpp)
+target_link_libraries(check_matmul pybind11::embed pthread)
