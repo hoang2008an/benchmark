@@ -5,7 +5,7 @@
 #include <cstring>
 #include <immintrin.h>
 #include <math.h>
-#include <omp.h>
+// #include <omp.h>
 #include <pybind11/embed.h>
 #include <pybind11/numpy.h>
 #include <stdio.h>
